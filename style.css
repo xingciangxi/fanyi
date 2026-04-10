@@ -1,0 +1,265 @@
+/* 重置样式和基础设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 1200px;
+    max-width: 90%;
+    margin: 2rem auto;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, #4a6fa5, #6b8cbc);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* 主体区域 */
+main {
+    padding: 2rem;
+}
+
+.translator-container {
+    display: flex;
+    gap: 2rem;
+    min-height: 500px;
+}
+
+/* 两栏布局 */
+.input-area, .output-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #4a6fa5;
+    margin-bottom: 0.8rem;
+    display: block;
+}
+
+.textarea-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
+textarea {
+    flex: 1;
+    padding: 1.2rem;
+    border: none;
+    resize: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: transparent;
+    outline: none;
+}
+
+textarea:focus {
+    background-color: #fff;
+}
+
+#output-text {
+    color: #555;
+    cursor: default;
+}
+
+textarea::placeholder {
+    color: #aaa;
+}
+
+/* 按钮组 */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #f0f0f0;
+    border-top: 1px solid #e0e0e0;
+}
+
+button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.primary-btn {
+    background-color: #4a6fa5;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #3a5a85;
+}
+
+.secondary-btn {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+.secondary-btn:hover {
+    background-color: #d0d0d0;
+}
+
+/* 状态栏 */
+footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 2rem;
+}
+
+#status-bar {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .translator-container {
+        flex-direction: column;
+    }
+
+    .container {
+        max-width: 95%;
+        margin: 1rem auto;
+    }
+
+    header {
+        padding: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* 改善移动端体验 */
+@media (max-width: 480px) {
+    .container {
+        border-radius: 0;
+        margin: 0;
+        max-width: 100%;
+        min-height: 100vh;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    header {
+        padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .translator-container {
+        gap: 1rem;
+    }
+
+    textarea {
+        padding: 0.8rem;
+        font-size: 0.95rem;
+    }
+
+    .button-group {
+        padding: 0.8rem;
+    }
+
+    button {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* 改善加载状态显示 */
+#translate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#translate-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* 改善输入框焦点状态 */
+textarea:focus {
+    background-color: #fff;
+    box-shadow: inset 0 0 0 2px #4a6fa5;
+}
+
+/* 改善状态栏反馈 */
+#status-bar {
+    transition: color 0.3s ease;
+}
+
+#status-bar.success {
+    color: #27ae60;
+}
+
+#status-bar.error {
+    color: #e74c3c;
+}
+
+#status-bar.loading {
+    color: #3498db;
+}

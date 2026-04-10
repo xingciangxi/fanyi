@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单翻译器 - 离线中英文翻译</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.7.0"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>简单翻译器</h1>
+            <p class="subtitle">离线中英文翻译</p>
+        </header>
+
+        <main>
+            <div class="translator-container">
+                <!-- 中文输入区 -->
+                <div class="input-area">
+                    <label for="input-text">中文输入</label>
+                    <div class="textarea-container">
+                        <textarea id="input-text" placeholder="请输入中文或英文文本..."></textarea>
+                        <div class="button-group">
+                            <button id="clear-btn" class="secondary-btn">清空</button>
+                            <button id="translate-btn" class="primary-btn">翻译</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 英文输出区 -->
+                <div class="output-area">
+                    <label for="output-text">英文翻译</label>
+                    <div class="textarea-container">
+                        <textarea id="output-text" readonly placeholder="翻译结果将显示在这里..."></textarea>
+                        <div class="button-group">
+                            <button id="copy-btn" class="secondary-btn">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div id="status-bar">准备就绪</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
